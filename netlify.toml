@@ -1,0 +1,4 @@
+# ahaveri.com is built and published by Netlify with these settings.
+[build]
+  command = "npm run build"
+  publish = "dist"
