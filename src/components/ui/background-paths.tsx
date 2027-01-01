@@ -24,8 +24,8 @@ function FloatingPaths({ position }: { position: number }) {
                 className="w-full h-full text-primary"
                 viewBox="0 0 696 316"
                 fill="none"
+                aria-hidden="true"
             >
-                <title>Background Paths</title>
                 {paths.map((path) => (
                     <motion.path
                         key={path.id}
@@ -80,6 +80,7 @@ export function BackgroundPaths({
                                 key={wordIndex}
                                 className="inline-block mr-4 last:mr-0"
                             >
+                                {wordIndex > 0 && " "}
                                 {word.split("").map((letter, letterIndex) => (
                                     <motion.span
                                         key={`${wordIndex}-${letterIndex}`}
@@ -108,7 +109,7 @@ export function BackgroundPaths({
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 1, duration: 1 }}
-                            className="text-xl md:text-2xl text-neutral-600 dark:text-neutral-400 mb-6 font-light"
+                            className="text-xl md:text-2xl text-neutral-600 mb-6 font-light"
                         >
                             {slogan}
                         </motion.p>

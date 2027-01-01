@@ -22,7 +22,7 @@ export const About = () => {
           className="text-center mb-16"
         >
           <span className="text-accent tracking-widest text-sm font-semibold uppercase mb-4 block">من نحن</span>
-          <h1 className="text-4xl md:text-6xl font-serif font-bold text-primary mb-6">مسيرتنا الممتدة منذ عام ١٩٩٦</h1>
+          <h1 className="text-4xl md:text-6xl font-serif font-bold text-primary mb-6">مسيرتنا الممتدة منذ عام 1996</h1>
           <div className="w-24 h-1 bg-accent mx-auto rounded"></div>
         </motion.div>
 
@@ -35,7 +35,7 @@ export const About = () => {
             className="space-y-6 text-lg leading-relaxed font-light text-textMuted text-justify"
           >
             <p>
-              إن مكتب عبد الرؤوف حسان لتدقيق الحسابات هو واحد من مكاتب التدقيق والاستشارات الرائدة في الجمهورية اليمنية، تأسس في عام ١٩٩٦م ليقدم خدمات متكاملة في مجالات تدقيق الحسابات وتأسيس وتشكيل الشركات، والخدمات الإدارية، والمشورة الضريبية والزكوية.
+              إن مكتب عبد الرؤوف حسان لتدقيق الحسابات هو واحد من مكاتب التدقيق والاستشارات الرائدة في الجمهورية اليمنية، تأسس في عام 1996م ليقدم خدمات متكاملة في مجالات تدقيق الحسابات وتأسيس وتشكيل الشركات، والخدمات الإدارية، والمشورة الضريبية والزكوية.
             </p>
             <p>
               يقود عمليات المكتب كفاءات مهنية مؤهلة تأهيلاً عالياً وتدعمها خبرات عربية وإقليمية متراكمة. نسعى دوماً لتزويد عملائنا بأفضل الحلول والخدمات المهنية التي تسهم بفعالية في تبسيط سير أعمالهم وتوفر عليهم الوقت والجهد والتكاليف.
@@ -53,7 +53,7 @@ export const About = () => {
           >
             <div className="relative w-full max-w-md aspect-square rounded-[3rem] bg-gradient-to-br from-accent to-primary/30 p-[1px] shadow-lg">
               <div className="w-full h-full bg-surface rounded-[3rem] flex flex-col items-center justify-center p-12 text-center">
-                <span className="text-8xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-b from-accent to-[#8A733F] mb-4">٣٠+</span>
+                <span className="text-8xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-b from-accent to-[#8A733F] mb-4" dir="ltr">30+</span>
                 <p className="text-xl font-medium text-primary">عاماً من العطاء والالتزام المهني</p>
               </div>
             </div>

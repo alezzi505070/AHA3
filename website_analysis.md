@@ -272,7 +272,7 @@ The site is a single-page app with 8 sections rendered sequentially in `App.tsx`
 Firm:     مكتب عبد الرؤوف حسّان (AHA Office)
 Address:  صنعاء، شارع الزبيري، عمارة اسحاق
 P.O. Box: ٢١١٦ صنعاء، اليمن
-Email:    aalazee@tagi.com
+Email:    info@ahaveri.com
 Phones:   00967771377779 | +967-1-240951 | +967-1-500754
 WhatsApp: +60173740140
 Hours:    Saturday–Thursday, 8:00 AM – 2:00 PM

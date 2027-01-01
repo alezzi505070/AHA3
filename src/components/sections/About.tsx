@@ -20,7 +20,7 @@ export const About = () => {
               <div className="w-full h-full bg-white rounded-[3rem] flex flex-col items-center justify-center p-12 text-center relative overflow-hidden group">
                 <div className="absolute inset-0 bg-gradient-to-b from-black/5 to-transparent opacity-0 group-hover:opacity-10 transition-opacity duration-700" />
                 
-                <span className="text-8xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-b from-accent to-[#8A733F] mb-4 drop-shadow-sm transform group-hover:scale-105 transition-transform duration-700 inline-block">١٩٩٦</span>
+                <span className="text-8xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-b from-accent to-[#8A733F] mb-4 drop-shadow-sm transform group-hover:scale-105 transition-transform duration-700 inline-block">1996</span>
                 <p className="text-xl font-medium text-textMuted tracking-wide">عام التأسيس والتميز المهني</p>
                 <div className="absolute -inset-4 border border-accent/20 rounded-[3.5rem] -z-10 group-hover:rotate-12 group-hover:scale-105 transition-transform duration-1000" />
               </div>

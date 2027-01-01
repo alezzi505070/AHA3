@@ -1,6 +1,9 @@
 import { SECTORS } from '@/data/content';
 import { motion } from 'framer-motion';
-import * as Icons from 'lucide-react';
+import { BookOpen, Briefcase, Cpu, Factory, Globe, GraduationCap, Plane, Shield, Truck, type LucideIcon } from 'lucide-react';
+
+// Named one by one on purpose: importing the whole set adds about 1 MB to the site.
+const ICONS: Record<string, LucideIcon> = { BookOpen, Briefcase, Cpu, Factory, Globe, GraduationCap, Plane, Shield, Truck };
 
 export const Sectors = () => {
   return (
@@ -18,7 +21,7 @@ export const Sectors = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
           {SECTORS.map((sector, idx) => {
-            const IconComponent = (Icons as any)[sector.icon];
+            const IconComponent = ICONS[sector.icon];
             
             return (
               <motion.div

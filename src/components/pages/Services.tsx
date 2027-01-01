@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { SERVICES } from '@/data/content';
+import { href } from '@/lib/routes';
 import { ChevronDown, ArrowLeft } from 'lucide-react';
 
 export const Services = () => {
@@ -38,6 +39,7 @@ export const Services = () => {
                 className={`bg-surface rounded-2xl border transition-all duration-300 overflow-hidden ${isOpen ? 'border-accent shadow-md' : 'border-black/5 hover:border-accent/20 shadow-sm'}`}
               >
                 <button
+                  aria-expanded={isOpen}
                   onClick={() => toggleAccordion(service.id)}
                   className="w-full flex items-center justify-between p-8 text-right focus:outline-none hover:bg-black/5 transition-colors"
                 >
@@ -56,30 +58,26 @@ export const Services = () => {
                   />
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0 }}
-                      animate={{ height: 'auto' }}
-                      exit={{ height: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="overflow-hidden border-t border-black/5"
-                    >
-                      <div className="p-8 bg-background/30 text-textPrimary leading-loose whitespace-pre-wrap font-light text-base md:text-lg">
-                        {service.details}
-                        <div className="mt-8">
-                          <a
-                            href="#/contact"
-                            className="inline-flex items-center gap-2 text-accent hover:text-primary font-semibold transition-colors text-sm"
-                          >
-                            اطلب استشارة حول هذه الخدمة
-                            <ArrowLeft size={16} />
-                          </a>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <motion.div
+                  initial={false}
+                  animate={{ height: isOpen ? 'auto' : 0 }}
+                  transition={{ duration: 0.3 }}
+                  inert={!isOpen}
+                  className="overflow-hidden"
+                >
+                  <div className="border-t border-black/5 p-8 bg-background/30 text-textPrimary leading-loose whitespace-pre-wrap font-light text-base md:text-lg">
+                    {service.details}
+                    <div className="mt-8">
+                      <a
+                        href={href('/contact/')}
+                        className="inline-flex items-center gap-2 text-accent hover:text-primary font-semibold transition-colors text-sm"
+                      >
+                        اطلب استشارة حول هذه الخدمة
+                        <ArrowLeft size={16} />
+                      </a>
+                    </div>
+                  </div>
+                </motion.div>
               </motion.div>
             );
           })}

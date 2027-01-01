@@ -1,4 +1,5 @@
 import { NAV_LINKS, CONTACT } from '@/data/content';
+import { href } from '@/lib/routes';
 import { Mail, Phone, MessageSquare } from 'lucide-react';
 
 export const Footer = () => {
@@ -15,7 +16,7 @@ export const Footer = () => {
           <div className="space-y-4">
             <span className="text-3xl font-serif font-bold text-accent">AHA Office</span>
             <p className="text-white/60 font-light text-sm leading-relaxed max-w-sm">
-              مكتب عبد الرؤوف حسّان - محاسب قانوني معتمد. حلول مالية وتدقيق حسابات بمعايير عالمية وخبرة يمنية أصيلة منذ ١٩٩٦.
+              مكتب عبد الرؤوف حسّان - محاسب قانوني معتمد. حلول مالية وتدقيق حسابات بمعايير عالمية وخبرة يمنية أصيلة منذ 1996.
             </p>
           </div>
 
@@ -26,7 +27,7 @@ export const Footer = () => {
               {NAV_LINKS.map((link) => (
                 <a 
                   key={link.label} 
-                  href={link.href} 
+                  href={href(link.href)} 
                   className="text-white/60 hover:text-accent hover:pr-2 transition-all duration-300"
                 >
                   {link.label}
@@ -55,7 +56,7 @@ export const Footer = () => {
 
         {/* Bottom copyright row */}
         <div className="flex flex-col md:flex-row items-center justify-between pt-10 text-xs text-white/40 font-light">
-          <p>© {currentYear} مكتب عبد الرؤوف حسان. جميع الحقوق محفوظة.</p>
+          <p>© <span suppressHydrationWarning>{currentYear}</span> مكتب عبد الرؤوف حسان. جميع الحقوق محفوظة.</p>
           <div className="flex gap-6 mt-4 md:mt-0">
             <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors flex items-center gap-1">
               واتساب <MessageSquare size={14} />

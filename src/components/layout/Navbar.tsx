@@ -1,23 +1,20 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NAV_LINKS, CONTACT } from '@/data/content';
+import { href } from '@/lib/routes';
 import { Menu, X, MessageCircle } from 'lucide-react';
 
-export const Navbar = () => {
+export const Navbar = ({ path }: { path: string }) => {
   const [scrolled, setScrolled] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [currentHash, setCurrentHash] = useState(window.location.hash || '#/');
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
-    const handleHashChange = () => setCurrentHash(window.location.hash || '#/');
 
     window.addEventListener('scroll', handleScroll);
-    window.addEventListener('hashchange', handleHashChange);
 
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('hashchange', handleHashChange);
     };
   }, []);
 
@@ -32,7 +29,7 @@ export const Navbar = () => {
         }`}
       >
         <div className="container mx-auto px-6 lg:px-12 flex justify-between items-center">
-          <a href="#/" className="flex items-center gap-2 group perspective-[1000px]">
+          <a href={href('/')} className="flex items-center gap-2 group perspective-[1000px]">
             <span className="text-2xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary/80 group-hover:from-accent group-hover:to-accent/80 transition-all duration-300">
               AHA Office
             </span>
@@ -41,11 +38,11 @@ export const Navbar = () => {
           {/* Desktop Nav */}
           <nav className="hidden md:flex gap-10">
             {NAV_LINKS.map((link, idx) => {
-              const isActive = currentHash === link.href;
+              const isActive = path === link.href;
               return (
                 <motion.a
                   key={link.label}
-                  href={link.href}
+                  href={href(link.href)}
                   initial={{ opacity: 0, y: -20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.1 + idx * 0.1, duration: 0.5, ease: "easeOut" }}
@@ -65,6 +62,7 @@ export const Navbar = () => {
 
           {/* Mobile Toggle */}
           <button
+            aria-label="فتح القائمة"
             className={`md:hidden ${scrolled ? 'text-primary' : 'text-primary/80'} hover:text-accent transition-colors`}
             onClick={() => setIsOpen(true)}
           >
@@ -85,20 +83,20 @@ export const Navbar = () => {
           >
             <div className="flex justify-between items-center mb-12 border-b border-black/10 pb-4">
               <span className="text-2xl font-serif text-accent font-bold">AHA Office</span>
-              <button className="text-primary/70 hover:text-primary" onClick={() => setIsOpen(false)}>
+              <button aria-label="إغلاق القائمة" className="text-primary/70 hover:text-primary" onClick={() => setIsOpen(false)}>
                 <X size={28} />
               </button>
             </div>
             <nav className="flex flex-col gap-6">
               {NAV_LINKS.map((link, i) => {
-                const isActive = currentHash === link.href;
+                const isActive = path === link.href;
                 return (
                   <motion.a
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: i * 0.1 + 0.1 }}
                     key={link.label}
-                    href={link.href}
+                    href={href(link.href)}
                     onClick={() => setIsOpen(false)}
                     className={`text-2xl ${isActive ? 'text-accent font-bold' : 'text-textMuted'} hover:text-accent hover:pl-4 transition-all duration-300 font-serif border-b border-black/5 pb-4`}
                   >

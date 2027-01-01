@@ -16,17 +16,33 @@ const contactSchema = z.object({
 type ContactFormInputs = z.infer<typeof contactSchema>;
 
 export const Contact = () => {
-  const [submitted, setSubmitted] = useState(false);
-  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm<ContactFormInputs>({
+  const [whatsappUrl, setWhatsappUrl] = useState<string | null>(null);
+  const { register, handleSubmit, formState: { errors } } = useForm<ContactFormInputs>({
     resolver: zodResolver(contactSchema),
   });
 
-  const onSubmit = async (data: ContactFormInputs) => {
-    console.log("Submitting contact message:", data);
-    // Simulate API submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setSubmitted(true);
-    reset();
+  // The site has no server, so the message goes through WhatsApp: it opens with
+  // the text ready, and the visitor presses send there.
+  const onSubmit = (data: ContactFormInputs) => {
+    const text = [
+      'السلام عليكم، أرسل لكم هذا الاستفسار من موقع المكتب:',
+      '',
+      `الاسم: ${data.fullName}`,
+      `البريد الإلكتروني: ${data.email}`,
+      `الهاتف: ${data.phone}`,
+      '',
+      data.message,
+    ].join('\n');
+    const url = `${CONTACT.whatsapp}&text=${encodeURIComponent(text)}`;
+
+    const opened = window.open(url, '_blank');
+    if (opened) {
+      opened.opener = null;
+    } else {
+      // The browser blocked the new tab: use this one.
+      window.location.assign(url);
+    }
+    setWhatsappUrl(url);
   };
 
   return (
@@ -103,16 +119,24 @@ export const Contact = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="glass-card bg-surface p-8 rounded-3xl border border-black/5 shadow-sm"
           >
-            {submitted ? (
+            {whatsappUrl ? (
               <div className="text-center py-12 space-y-4">
-                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto text-accent text-3xl font-serif">✓</div>
-                <h3 className="text-2xl font-bold text-primary">شكرًا لتواصلك معنا</h3>
-                <p className="text-textMuted font-light">تم استلام رسالتك بنجاح. سنقوم بالرد عليك في أقرب وقت ممكن.</p>
+                <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto text-accent"><MessageSquare size={28} /></div>
+                <h3 className="text-2xl font-bold text-primary">رسالتك جاهزة في واتساب</h3>
+                <p className="text-textMuted font-light">اضغط زر الإرسال داخل واتساب لتصل رسالتك إلى المكتب.</p>
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block font-semibold text-primary underline underline-offset-4 hover:opacity-80"
+                >
+                  لم يفتح واتساب؟ اضغط هنا
+                </a>
                 <button
-                  onClick={() => setSubmitted(false)}
+                  onClick={() => setWhatsappUrl(null)}
                   className="mt-6 text-sm text-accent hover:underline focus:outline-none"
                 >
-                  إرسال رسالة أخرى
+                  العودة إلى النموذج
                 </button>
               </div>
             ) : (
@@ -156,7 +180,8 @@ export const Contact = () => {
                       type="tel"
                       placeholder="رقم الهاتف"
                       {...register('phone')}
-                      className={`w-full bg-background border rounded-xl pr-12 pl-10 py-3 text-textPrimary placeholder-textMuted focus:outline-none focus:border-accent shadow-sm ${errors.phone ? 'border-red-500' : 'border-black/10'}`}
+                      // Browsers start phone boxes on the left, even on an Arabic page.
+                      className={`text-right w-full bg-background border rounded-xl pr-12 pl-10 py-3 text-textPrimary placeholder-textMuted focus:outline-none focus:border-accent shadow-sm ${errors.phone ? 'border-red-500' : 'border-black/10'}`}
                     />
                     {errors.phone && (
                       <AlertCircle className="absolute left-4 top-1/2 -translate-y-1/2 text-red-500 w-5 h-5" />
@@ -183,10 +208,9 @@ export const Contact = () => {
 
                 <button
                   type="submit"
-                  disabled={isSubmitting}
-                  className="w-full bg-gradient-to-r from-primary to-accent py-4 rounded-xl font-bold flex items-center justify-center gap-2 text-white hover:opacity-90 shadow-md transition-opacity disabled:opacity-50"
+                  className="w-full bg-gradient-to-r from-primary to-accent py-4 rounded-xl font-bold flex items-center justify-center gap-2 text-white hover:opacity-90 shadow-md transition-opacity"
                 >
-                  {isSubmitting ? 'جاري الإرسال...' : 'إرسال'} <Send size={18} className="rotate-180" />
+                  إرسال عبر واتساب <Send size={18} className="rotate-180" />
                 </button>
               </form>
             )}
